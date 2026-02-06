@@ -65,7 +65,7 @@
       <div class="list-group-item d-flex justify-content-between mt-4">
         <span>Creditos: {{ creditos }}</span>
 
-        <button [disabled]="materiasSeleccionadas.length < 3" matTooltip="Guardar cambios" (click)="inscribirMaterias()"
+        <button matTooltip="Guardar cambios" (click)="inscribirMaterias()"
           class="btn btn-primary btn-sm bgc-blue">
           <fa-icon [icon]="['fas', 'save']"></fa-icon> Guardar
         </button>

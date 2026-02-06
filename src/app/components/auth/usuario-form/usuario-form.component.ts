@@ -56,7 +56,10 @@ export class UsuarioFormComponent implements OnInit {
     estudiante.estudianteId = this.id;
 
     this.estudianteService.update(estudiante).subscribe({
-        next: () => this.toast.showSuccess('Datos Actualizados', '¡Tu información se actualizo correctamente!'),
+        next: () => {
+          this.toast.showSuccess('Datos Actualizados', '¡Tu información se actualizo correctamente!')
+          this.numeroIdentificacion = estudiante.numeroIdentificacion!;
+        },
         error: (err) => this.toast.showError('No se lograron actualizar tus datos', err.message)
       });
   }

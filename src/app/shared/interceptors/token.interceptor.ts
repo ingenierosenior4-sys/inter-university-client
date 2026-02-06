@@ -27,9 +27,6 @@ export class TokenInterceptor implements HttpInterceptor {
 
     return next.handle(request)
       .pipe(catchError(error => {
-        // if (error instanceof HttpErrorResponse && error.status === 401) {
-        //   return this.handle401Error(request, next);
-        // }
         return throwError(() => error.error as CustomErrorResponse)
       }));
   }
@@ -41,20 +38,6 @@ export class TokenInterceptor implements HttpInterceptor {
       }
     });
   }
-
-  // private handle401Error(request: HttpRequest<any>, next: HttpHandler) {
-  //   if (this.authService.expirationToken()) {
-  //     return this.handleLogout();
-  //   }
-
-  //   return next.handle(request)
-  //     .pipe(catchError(error => {
-  //       if (error instanceof HttpErrorResponse && error.status === 401) {
-  //         return this.handleLogout();
-  //       }
-  //       return throwError(() => error.error as CustomErrorResponse)
-  //     }));
-  // }
 
   handleLogout() {
     this.authService.logout();
